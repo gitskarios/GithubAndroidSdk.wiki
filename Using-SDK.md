@@ -1,4 +1,4 @@
-The SDK needs a **Token** in order to  make Github requests.
+The SDK needs a **Token** and **url** in order to  make Github requests.
 
 ```
 TokenProvider.setTokenProviderInstance(new TokenProviderInterface() {
@@ -23,4 +23,17 @@ TokenProvider.setTokenProviderInstance(new TokenProviderInterface() {
 * Saves your new user token somewhere (cloud, preference, post-it, ...)
 * Provides **TokenProvider** with correct token for user who uses the app
 
-> You can encrypt, save it anywhere, or get it from network request, but the responses of `getToken()` has to be plain text wit the token
+> You can encrypt, save it anywhere, or get it from network request, but the responses of `getToken()` has to be plain text wit the token.
+
+##URL
+
+```
+UrlProvider.setUrlProviderInstance(new UrlProviderInterface() {
+  @Override
+  public String getUrl() {
+    return "https://api.github.com";
+  }
+});
+```
+
+> If you use *Github Enterprise* you should provide your own server api endpoint
